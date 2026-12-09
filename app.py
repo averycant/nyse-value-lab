@@ -10,12 +10,26 @@ from factors import METRICS, SIGNALS, peer_relative, weighted_rank
 
 st.set_page_config(page_title="NYSE Value Lab", page_icon="📈", layout="wide")
 DATA = Path(__file__).parent / "data"
-COLORS = ["#6DE8C5", "#7AAEFF", "#FFC982", "#F497B2"]
+COLORS = ["#E58EAB", "#AAB9F5", "#F9C684", "#8DD7C0"]
 st.markdown("""
 <style>
 .block-container {padding-top: 2.5rem; max-width: 1460px}
-[data-testid="stMetric"] {background: #152338; padding: 14px 18px; border-radius: 12px}
-[data-testid="stSidebar"] {border-right: 1px solid #233752}
+[data-testid="stMetric"] {
+    background: #412331;
+    border: 1px solid #754156;
+    border-radius: 12px;
+    padding: 14px 18px;
+}
+[data-testid="stMetricLabel"], [data-testid="stMetricLabel"] p {
+    color: #F2CFDC;
+    font-weight: 600;
+}
+[data-testid="stMetricValue"], [data-testid="stMetricValue"] span {
+    color: #FFF5FA;
+    font-weight: 650;
+}
+[data-testid="stMetricDelta"] {color: #F2CFDC}
+[data-testid="stSidebar"] {border-right: 1px solid #664052}
 </style>
 """, unsafe_allow_html=True)
 st.title("NYSE Value Lab")
@@ -27,8 +41,10 @@ def load(path, modified):
 
 def layout(fig, height=420):
     return fig.update_layout(template="plotly_dark", height=height,
-        paper_bgcolor="#0B1422", plot_bgcolor="#101E30",
-        margin=dict(l=12, r=12, t=25, b=15), legend_title_text="", font_color="#EDF4FF")
+        paper_bgcolor="#171217", plot_bgcolor="#251923",
+        margin=dict(l=12, r=12, t=25, b=15), legend_title_text="",
+        font=dict(color="#FFF5FA", size=14),
+        xaxis=dict(gridcolor="#593B4B"), yaxis=dict(gridcolor="#593B4B"))
 
 def label(metric):
     return METRICS[metric][0]
@@ -158,7 +174,7 @@ with screen:
         for metric, axis in [(x, "x"), (y, "y")]:
             if METRICS[metric][2]:
                 fig.update_layout({f"{axis}axis_tickformat": ".0%"})
-        st.plotly_chart(layout(fig), width="stretch")
+        st.plotly_chart(layout(fig), theme=None, width="stretch")
     columns = ["ticker", "name", "sector", "industry", "f_score", "weighted_score",
                "ebit_ev", "fcf_yield", "gpa", "sta", "ebit_ev_pct"]
     display = candidates[columns].copy()
@@ -197,7 +213,7 @@ with compare:
                                     "Percentile": row[f"{key}_pct"]})
             fig.update_layout(barmode="group", yaxis=dict(range=[0, 105], title="Peer percentile"))
             fig.add_hline(y=50, line_dash="dot")
-            st.plotly_chart(layout(fig), width="stretch")
+            st.plotly_chart(layout(fig), theme=None, width="stretch")
             st.dataframe(pd.DataFrame(details), hide_index=True, width="stretch")
             st.caption("Higher percentiles indicate stronger readings in the modeled direction. Each company uses its own peer group.")
         trend = history[history.ticker.isin(selected)].sort_values("fiscal_date")
@@ -210,7 +226,7 @@ with compare:
             fig.update_yaxes(range=[0, 9.5], dtick=1)
         elif METRICS[trend_key][2]:
             fig.update_yaxes(tickformat=".0%")
-        st.plotly_chart(layout(fig, 330), width="stretch")
+        st.plotly_chart(layout(fig, 330), theme=None, width="stretch")
 
 with audit:
     st.subheader("Piotroski signal audit")
