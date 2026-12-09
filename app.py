@@ -163,56 +163,87 @@ with screen:
         watch = [description for key, description in SIGNALS.items() if lead[key] == 0]
         if watch:
             st.write("**Signals to review.** " + ". ".join(watch) + ".")
-    left, right = st.columns(2)
-    with left:
-        x = st.selectbox("Horizontal metric", metric_options(), format_func=label)
-    with right:
-        y = st.selectbox("Vertical metric", metric_options(), index=4, format_func=label)
-    view = candidates.dropna(subset=list({x, y}))
-    if not view.empty:
-        st.subheader("Candidate map")
-        st.caption(
-            f"{len(view)} of {len(candidates)} candidates plotted. Dashed lines mark the plotted "
-            "medians. Diamonds mark the three highest-ranked companies shown. Hover for details."
-        )
-        top = view.head(3)
-        fig = go.Figure()
-        for points, highlighted in ((view.iloc[3:], False), (top, True)):
-            if points.empty:
-                continue
-            details = [
-                [row.ticker, row["name"], row.sector, f"{row.f_score:.0f}/9",
-                 f"{row.weighted_score:.1f}/100", format_metric(x, row[x]),
-                 format_metric(y, row[y])]
-                for _, row in points.iterrows()
+    if not candidates.empty:
+        chart_view = st.radio("Candidate chart", ["Ranked bars", "Ratio scatter"], horizontal=True)
+        if chart_view == "Ranked bars":
+            st.subheader("Top-ranked candidates")
+            st.caption("Bars show the weighted score out of 100. The label beside each bar gives the Piotroski F-score out of 9.")
+            top = candidates.head(10)
+            figures = [
+                [row["name"], row.sector, format_metric("ebit_ev", row.ebit_ev),
+                 format_metric("gpa", row.gpa)]
+                for _, row in top.iterrows()
             ]
-            fig.add_scatter(
-                x=points[x], y=points[y], mode="markers+text" if highlighted else "markers",
-                text=points.ticker if highlighted else None, textposition="top center",
-                textfont=dict(color="#FFF5FA", size=13),
-                marker=dict(
-                    size=12 if highlighted else 7,
-                    symbol="diamond" if highlighted else "circle",
-                    color="#F49AB8" if highlighted else "#C3ABC8",
-                    opacity=1 if highlighted else 0.62,
-                    line=dict(width=1, color="#FFF5FA" if highlighted else "#251923"),
-                ),
-                customdata=details,
+            fig = go.Figure(go.Bar(
+                x=top.weighted_score, y=top.ticker, orientation="h",
+                marker_color="#BD5E80",
+                text=[f"{row.weighted_score:.1f}  ·  F {row.f_score:.0f}/9"
+                      for row in top.itertuples()],
+                textposition="outside", cliponaxis=False,
+                textfont=dict(color="#FFF5FA", size=14),
+                customdata=figures,
                 hovertemplate=(
-                    "<b>%{customdata[0]}</b> · %{customdata[1]}<br>%{customdata[2]}"
-                    f"<br>{label(x)}: %{{customdata[5]}}<br>{label(y)}: %{{customdata[6]}}"
-                    "<br>F-score: %{customdata[3]}<br>Weighted score: %{customdata[4]}<extra></extra>"
+                    "<b>%{y} · %{customdata[0]}</b><br>%{customdata[1]}"
+                    "<br>Weighted score: %{x:.1f}/100<br>EBIT / EV: %{customdata[2]}"
+                    "<br>Gross profit / assets: %{customdata[3]}<extra></extra>"
                 ),
-                showlegend=False,
-            )
-        for add_line, metric, coordinate in ((fig.add_vline, x, "x"), (fig.add_hline, y, "y")):
-            add_line(**{coordinate: view[metric].median()}, line_dash="dash",
-                     line_width=1.4, line_color="#BB8197", layer="below")
-        layout(fig, height=460)
-        for update_axis, metric in ((fig.update_xaxes, x), (fig.update_yaxes, y)):
-            update_axis(title=label(metric), tickformat=".0%" if METRICS[metric][2] else ".2~f",
-                        nticks=7, zeroline=False, automargin=True, gridcolor="#463241")
-        st.plotly_chart(fig, theme=None, width="stretch")
+            ))
+            layout(fig, height=max(240, 105 + len(top) * 35))
+            fig.update_layout(margin=dict(l=22, r=115, t=15, b=42))
+            fig.update_xaxes(title="Weighted score", range=[0, 100], dtick=20)
+            fig.update_yaxes(autorange="reversed", type="category", showgrid=False, automargin=True)
+            st.plotly_chart(fig, theme=None, width="stretch")
+        else:
+            left, right = st.columns(2)
+            with left:
+                x = st.selectbox("Horizontal metric", metric_options(), format_func=label)
+            with right:
+                y = st.selectbox("Vertical metric", metric_options(), index=4, format_func=label)
+            view = candidates.dropna(subset=list({x, y}))
+            if not view.empty:
+                st.subheader("Candidate map")
+                st.caption(
+                    f"{len(view)} of {len(candidates)} candidates plotted. Dashed lines mark the plotted "
+                    "medians. Diamonds mark the three highest-ranked companies shown. Hover for details."
+                )
+                top = view.head(3)
+                fig = go.Figure()
+                for points, highlighted in ((view.iloc[3:], False), (top, True)):
+                    if points.empty:
+                        continue
+                    details = [
+                        [row.ticker, row["name"], row.sector, f"{row.f_score:.0f}/9",
+                         f"{row.weighted_score:.1f}/100", format_metric(x, row[x]),
+                         format_metric(y, row[y])]
+                        for _, row in points.iterrows()
+                    ]
+                    fig.add_scatter(
+                        x=points[x], y=points[y], mode="markers+text" if highlighted else "markers",
+                        text=points.ticker if highlighted else None, textposition="top center",
+                        textfont=dict(color="#FFF5FA", size=13),
+                        marker=dict(
+                            size=12 if highlighted else 7,
+                            symbol="diamond" if highlighted else "circle",
+                            color="#F49AB8" if highlighted else "#C3ABC8",
+                            opacity=1 if highlighted else 0.62,
+                            line=dict(width=1, color="#FFF5FA" if highlighted else "#251923"),
+                        ),
+                        customdata=details,
+                        hovertemplate=(
+                            "<b>%{customdata[0]}</b> · %{customdata[1]}<br>%{customdata[2]}"
+                            f"<br>{label(x)}: %{{customdata[5]}}<br>{label(y)}: %{{customdata[6]}}"
+                            "<br>F-score: %{customdata[3]}<br>Weighted score: %{customdata[4]}<extra></extra>"
+                        ),
+                        showlegend=False,
+                    )
+                for add_line, metric, coordinate in ((fig.add_vline, x, "x"), (fig.add_hline, y, "y")):
+                    add_line(**{coordinate: view[metric].median()}, line_dash="dash",
+                             line_width=1.4, line_color="#BB8197", layer="below")
+                layout(fig, height=460)
+                for update_axis, metric in ((fig.update_xaxes, x), (fig.update_yaxes, y)):
+                    update_axis(title=label(metric), tickformat=".0%" if METRICS[metric][2] else ".2~f",
+                                nticks=7, zeroline=False, automargin=True, gridcolor="#463241")
+                st.plotly_chart(fig, theme=None, width="stretch")
     columns = ["ticker", "name", "sector", "industry", "f_score", "weighted_score",
                "ebit_ev", "fcf_yield", "gpa", "sta", "ebit_ev_pct"]
     display = candidates[columns].copy()
