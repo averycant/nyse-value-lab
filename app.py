@@ -6,6 +6,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
+from backtest import simulate
 from factors import METRICS, SIGNALS, peer_relative, weighted_rank
 
 st.set_page_config(page_title="NYSE Value Lab", page_icon="📈", layout="wide")
@@ -138,7 +139,8 @@ st.caption(f"Yahoo Finance · Collected {snapshot_range} · Annual fundamentals 
 if len(latest) < universe_count:
     st.info(f"This snapshot contains statements for {len(latest)} of {universe_count} listed companies. "
             "Finish the Colab collection and refresh the CSV files to expand coverage.")
-screen, compare, audit, methods = st.tabs(["Screener", "Peer comparison", "F-score audit", "Methodology & coverage"])
+screen, compare, audit, test, methods = st.tabs(
+    ["Screener", "Peer comparison", "F-score audit", "Backtest", "Methodology & coverage"])
 
 with screen:
     if not any(weights.values()):
@@ -293,6 +295,70 @@ with audit:
                           "net_income", "cfo", "capex", "assets", "long_debt",
                           "current_assets", "current_liabilities", "shares"]],
                  hide_index=True, width="stretch")
+
+with test:
+    st.subheader("Historical F-score strategy")
+    st.caption("Equal-weight portfolios rebalanced every 12 months. Benchmark: SPY.")
+    st.warning("The test uses today’s NYSE universe and Yahoo’s latest versions of historical statements. "
+               "Survivorship and restatement bias can affect the results. The reporting lag approximates availability. The snapshot only supports a short test window.")
+    prices_path = DATA / "backtest_prices.csv"
+    if prices_path.exists():
+        prices = pd.read_csv(prices_path, index_col=0, parse_dates=True).sort_index()
+        scored_symbols = set(history.loc[history.f_score.notna(), "ticker"])
+        covered = len(scored_symbols.intersection(prices.columns))
+        st.caption(f"Price coverage: {covered} of {len(scored_symbols)} tickers with historical scores.")
+        if covered < len(scored_symbols):
+            st.warning("Price coverage is incomplete. Rankings and returns reflect the available subset.")
+        if "SPY" in prices and prices.SPY.count() >= 2:
+            c1, c2, c3, c4 = st.columns(4)
+            minimum = c1.slider("Backtest minimum F-score", 0, 9, 7)
+            count = c2.slider("Maximum holdings", 5, 50, 20)
+            lag = c3.slider("Reporting lag (days)", 90, 240, 180, step=15)
+            cost = c4.slider("Cost per buy or sell (bps)", 0, 100, 10, step=5)
+            months = prices.SPY.dropna().index
+            sample = history
+            if exclude_special:
+                sample = history[~history.sector.isin(["Financial Services", "Real Estate"])]
+            options = list(months)
+            reports = sample.sort_values("fiscal_date")
+            first = len(options) - 2
+            for index, date in enumerate(options[:-1]):
+                available = reports[reports.fiscal_date.le(date - pd.Timedelta(days=lag))]
+                available = available.drop_duplicates("ticker", keep="last")
+                eligible = available.f_score.ge(minimum) & available.ticker.isin(prices.loc[date].dropna().index)
+                if eligible.sum() >= min(count, 5):
+                    first = index
+                    break
+            bounds = st.select_slider("Backtest period", options,
+                value=(options[first], options[-1]),
+                format_func=lambda date: date.strftime("%b %Y"))
+            try:
+                curve, trades, stopped = simulate(sample, prices, *bounds, "SPY", count, minimum, lag, cost)
+                if stopped:
+                    st.warning(stopped)
+                if trades.empty or not trades.Held.any():
+                    st.info("No stocks qualified on the rebalance dates. Try a longer range or lower F-score threshold.")
+                st.caption(f"Evaluated {curve.index[0]:%b %Y} to {curve.index[-1]:%b %Y} · {len(curve) - 1} months")
+                c1, c2, c3 = st.columns(3)
+                c1.metric("Strategy total return", f"{curve.Strategy.iloc[-1] - 1:.1%}")
+                c2.metric("SPY total return", f"{curve.SPY.iloc[-1] - 1:.1%}")
+                c3.metric("Worst month-end drawdown", f"{curve.Drawdown.min():.1%}")
+                chart = px.line(curve[["Strategy", "SPY"]] * 100, color_discrete_sequence=COLORS,
+                                labels={"value": "Value of $100", "variable": "Portfolio"})
+                st.plotly_chart(layout(chart), theme=None, width="stretch")
+                st.dataframe(trades, hide_index=True, width="stretch")
+                st.download_button("Download backtest returns", curve.to_csv(),
+                                   file_name="nyse_backtest.csv", mime="text/csv")
+            except ValueError as error:
+                st.info(str(error))
+        else:
+            st.info("The price file needs at least two SPY observations.")
+    else:
+        st.info("Add data/backtest_prices.csv to enable the backtest. Generate it in Colab with backtest_prices.py.")
+    st.caption("Ranks by F-score, then gross profit / assets. Uses month-end dividend- and split-adjusted "
+               "prices. Cash earns 0%. Stocks need a recent annual report and an entry price. Costs are charged on stock traded. The backtest "
+               "uses its own controls and the sidebar setting for Financial Services and Real Estate. "
+               "Current valuation ratios and the live screener's composite weights are excluded.")
 
 with methods:
     st.markdown("""
