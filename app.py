@@ -1,0 +1,280 @@
+"""NYSE Value Lab Streamlit app."""
+from pathlib import Path
+
+import pandas as pd
+import plotly.express as px
+import plotly.graph_objects as go
+import streamlit as st
+
+from factors import METRICS, SIGNALS, peer_relative, weighted_rank
+
+st.set_page_config(page_title="NYSE Value Lab", page_icon="📈", layout="wide")
+DATA = Path(__file__).parent / "data"
+COLORS = ["#6DE8C5", "#7AAEFF", "#FFC982", "#F497B2"]
+st.markdown("""
+<style>
+.block-container {padding-top: 2.5rem; max-width: 1460px}
+[data-testid="stMetric"] {background: #152338; padding: 14px 18px; border-radius: 12px}
+[data-testid="stSidebar"] {border-right: 1px solid #233752}
+</style>
+""", unsafe_allow_html=True)
+st.title("NYSE Value Lab")
+st.caption("A quantitative equity screen for financial strength, valuation and peer-relative quality.")
+
+@st.cache_data
+def load(path, modified):
+    return pd.read_csv(path, parse_dates=["fiscal_date"])
+
+def layout(fig, height=420):
+    return fig.update_layout(template="plotly_dark", height=height,
+        paper_bgcolor="#0B1422", plot_bgcolor="#101E30",
+        margin=dict(l=12, r=12, t=25, b=15), legend_title_text="", font_color="#EDF4FF")
+
+def label(metric):
+    return METRICS[metric][0]
+
+def format_metric(key, value):
+    if pd.isna(value):
+        return "Unavailable"
+    return f"{value:.2%}" if METRICS[key][2] else f"{value:.2f}×"
+
+def names(column):
+    return sorted(latest[column].dropna().unique())
+
+def metric_options():
+    return list(METRICS)
+
+path = DATA / "snapshot.csv"
+if not path.exists():
+    st.info("Run the Colab notebook and add data/snapshot.csv to your GitHub repository to load the NYSE universe.")
+    st.stop()
+history = load(path, path.stat().st_mtime_ns)
+history = history[~history.ticker.isin(["ASTL", "ASTL.TO"])]
+latest = history.sort_values("fiscal_date").drop_duplicates("ticker", keep="last").copy()
+if latest.empty:
+    st.warning("The snapshot contains no eligible companies.")
+    st.stop()
+coverage_path = DATA / "coverage.csv"
+coverage = pd.read_csv(coverage_path) if coverage_path.exists() else None
+universe_count = len(coverage) if coverage is not None else len(latest)
+with st.sidebar:
+    st.header("Screening controls")
+    level = st.radio("Peer benchmark", ["industry", "sector"], index=1, format_func=str.title)
+    min_peers = st.slider("Minimum observations per peer metric", 3, 20, 5)
+    sectors = st.multiselect("Sectors", names("sector"))
+    sector_rows = latest[latest.sector.isin(sectors)] if sectors else latest
+    industries = st.multiselect("Industries", sorted(sector_rows.industry.dropna().unique()))
+    f_bounds = st.slider("Piotroski F-score", 0, 9, (6, 9))
+    cap_limit = max(2, int(latest.market_cap.max() / 1e9) + 1) if latest.market_cap.notna().any() else 2
+    cap_bounds = st.slider("Market cap (USD billions)", 0, cap_limit, (2, cap_limit))
+    exclude_special = st.checkbox("Exclude Financial Services and Real Estate", value=True)
+    with st.expander("Factor weights", expanded=True):
+        weights = {key: st.slider(key, 0, 100, value)
+            for key, value in {"Financial strength": 45, "Value": 35,
+                               "Operating quality": 15, "Cash discipline": 5}.items()}
+    min_rank = st.slider("Minimum weighted score", 0, 100, 55)
+    with st.expander("Advanced ratio filters"):
+        must_pass = st.multiselect("Required F-score signals", list(SIGNALS),
+                                   format_func=SIGNALS.get)
+        enabled = st.multiselect("Enable ratio filters", metric_options(), format_func=label)
+        ranges = {}
+        for key in enabled:
+            pct = METRICS[key][2]
+            scale = 100 if pct else 1
+            bounds = st.slider(f"{label(key)} ({'%' if pct else '×'})",
+                               -200.0 if pct else -50.0, 200.0 if pct else 100.0,
+                               (-200.0, 200.0) if pct else (-50.0, 100.0),
+                               step=0.1, key=f"bounds_{key}")
+            ranges[key] = tuple(bound / scale for bound in bounds)
+        rank_metric = st.selectbox("Peer-relative filter metric", metric_options(), format_func=label)
+        min_value_rank = st.slider("Minimum peer percentile", 0, 100, 0)
+        require_positive = st.checkbox("Require positive EBIT / EV and FCF yield", value=True)
+
+peer_base = latest
+if exclude_special:
+    peer_base = latest[~latest.sector.isin(["Financial Services", "Real Estate"])]
+benchmarked = peer_relative(peer_base, level, min_peers)
+benchmarked["weighted_score"] = weighted_rank(benchmarked, weights)
+mask = (benchmarked.f_score.between(*f_bounds)
+        & (benchmarked.market_cap / 1e9).between(*cap_bounds)
+        & (benchmarked.weighted_score >= min_rank))
+if sectors:
+    mask &= benchmarked.sector.isin(sectors)
+if industries:
+    mask &= benchmarked.industry.isin(industries)
+if require_positive:
+    mask &= (benchmarked.ebit_ev > 0) & (benchmarked.fcf_yield > 0)
+if min_value_rank:
+    mask &= benchmarked[f"{rank_metric}_pct"] >= min_value_rank
+for key, bounds in ranges.items():
+    mask &= benchmarked[key].between(*bounds)
+for key in must_pass:
+    mask &= benchmarked[key].eq(1)
+candidates = benchmarked[mask].sort_values(["weighted_score", "ticker"], ascending=[False, True])
+a, b, c, d = st.columns(4)
+a.metric("NYSE universe", universe_count)
+b.metric("Statements collected", len(latest))
+c.metric("Complete F-scores", int(latest.f_score.count()))
+d.metric("Potential BUY candidates", len(candidates))
+dates = sorted(latest.snapshot_date.str.slice(0, 10).dropna().unique())
+snapshot_range = dates[0] if len(dates) == 1 else f"{dates[0]} to {dates[-1]}"
+st.caption(f"Yahoo Finance · Collected {snapshot_range} · Annual fundamentals · {level.title()} benchmarks")
+if len(latest) < universe_count:
+    st.info(f"This snapshot contains statements for {len(latest)} of {universe_count} listed companies. "
+            "Finish the Colab collection and refresh the CSV files to expand coverage.")
+screen, compare, audit, methods = st.tabs(["Screener", "Peer comparison", "F-score audit", "Methodology & coverage"])
+
+with screen:
+    if not any(weights.values()):
+        st.warning("Set at least one factor weight above zero.")
+    if candidates.empty:
+        st.info("No companies meet the active screen. Try a lower minimum score or a broader peer benchmark.")
+    else:
+        lead = candidates.iloc[0]
+        st.subheader(f"Top match · {lead.ticker} — {lead['name']}")
+        st.write(f"**{lead.f_score:.0f}/9 F-score** and **{lead.weighted_score:.1f}/100 weighted score**. "
+                 f"EBIT / EV is {format_metric('ebit_ev', lead.ebit_ev)} and free cash flow yield is "
+                 f"{format_metric('fcf_yield', lead.fcf_yield)}.")
+        peer_details = []
+        for key in ("ebit_ev", "fcf_yield", "gpa", "sta"):
+            percentile = lead[f"{key}_pct"]
+            if pd.notna(percentile):
+                peer_details.append(f"{label(key)} at the {percentile:.0f}th percentile")
+        if peer_details:
+            st.caption(f"Within {lead[level]} · " + " · ".join(peer_details))
+        watch = [description for key, description in SIGNALS.items() if lead[key] == 0]
+        if watch:
+            st.write("**Signals to review.** " + ". ".join(watch) + ".")
+    left, right = st.columns(2)
+    with left:
+        x = st.selectbox("Horizontal metric", metric_options(), format_func=label)
+    with right:
+        y = st.selectbox("Vertical metric", metric_options(), index=4, format_func=label)
+    view = candidates.dropna(subset=list({x, y}))
+    if not view.empty:
+        fig = px.scatter(view, x=x, y=y, color="sector", hover_name="ticker",
+            hover_data=["industry", "f_score", "weighted_score"], size="market_cap",
+            labels={x: label(x), y: label(y)}, color_discrete_sequence=COLORS + px.colors.qualitative.Safe)
+        for metric, axis in [(x, "x"), (y, "y")]:
+            if METRICS[metric][2]:
+                fig.update_layout({f"{axis}axis_tickformat": ".0%"})
+        st.plotly_chart(layout(fig), width="stretch")
+    columns = ["ticker", "name", "sector", "industry", "f_score", "weighted_score",
+               "ebit_ev", "fcf_yield", "gpa", "sta", "ebit_ev_pct"]
+    display = candidates[columns].copy()
+    for key in ("ebit_ev", "fcf_yield", "gpa", "sta"):
+        display[key] = display[key].map(lambda value: format_metric(key, value))
+    st.dataframe(display.rename(columns={"f_score": "F-score", "weighted_score": "Weighted score",
+        "ebit_ev_pct": "EBIT / EV peer percentile", **{key: label(key) for key in METRICS}}),
+        hide_index=True, width="stretch")
+    st.download_button("Download candidates CSV", candidates.to_csv(index=False),
+                       file_name="nyse_candidates.csv", mime="text/csv")
+
+with compare:
+    st.subheader("Company vs. peers")
+    st.caption("Compare valuation and operating quality against sector or industry benchmarks.")
+    symbols = sorted(benchmarked.ticker)
+    defaults = candidates.ticker.head(2).tolist() or symbols[:2]
+    selected = st.multiselect("Compare up to four companies", symbols, default=defaults, max_selections=4)
+    if selected:
+        cohort = benchmarked.set_index("ticker").loc[selected]
+        for column, (symbol, row) in zip(st.columns(len(cohort)), cohort.iterrows()):
+            value = f"{row.f_score:.0f}/9" if pd.notna(row.f_score) else "Incomplete"
+            column.metric(f"{symbol} F-score", value)
+        keys = st.multiselect("Peer metrics", metric_options(), default=["ebit_ev", "fcf_yield", "gpa", "sta"],
+                              format_func=label)
+        if keys:
+            fig = go.Figure()
+            details = []
+            for number, (symbol, row) in enumerate(cohort.iterrows()):
+                fig.add_bar(name=symbol, x=[label(key) for key in keys],
+                            y=[row[f"{key}_pct"] for key in keys], marker_color=COLORS[number])
+                for key in keys:
+                    details.append({"Ticker": symbol, "Benchmark": row[level], "Metric": label(key),
+                                    "Company": format_metric(key, row[key]),
+                                    "Peer median": format_metric(key, row[f"{key}_median"]),
+                                    "Observations": row[f"{key}_n"],
+                                    "Percentile": row[f"{key}_pct"]})
+            fig.update_layout(barmode="group", yaxis=dict(range=[0, 105], title="Peer percentile"))
+            fig.add_hline(y=50, line_dash="dot")
+            st.plotly_chart(layout(fig), width="stretch")
+            st.dataframe(pd.DataFrame(details), hide_index=True, width="stretch")
+            st.caption("Higher percentiles indicate stronger readings in the modeled direction. Each company uses its own peer group.")
+        trend = history[history.ticker.isin(selected)].sort_values("fiscal_date")
+        trend_key = st.selectbox("Fiscal-year trend", ["f_score", "gpa", "roa", "gross_margin", "sta", "asset_turnover"],
+                                 format_func=lambda key: "F-score" if key == "f_score" else label(key))
+        fig = px.line(trend, x="fiscal_date", y=trend_key, color="ticker", markers=True,
+                      color_discrete_sequence=COLORS, labels={"fiscal_date": "Fiscal year end",
+                      trend_key: "F-score" if trend_key == "f_score" else label(trend_key)})
+        if trend_key == "f_score":
+            fig.update_yaxes(range=[0, 9.5], dtick=1)
+        elif METRICS[trend_key][2]:
+            fig.update_yaxes(tickformat=".0%")
+        st.plotly_chart(layout(fig, 330), width="stretch")
+
+with audit:
+    st.subheader("Piotroski signal audit")
+    choices = sorted(latest.ticker)
+    stock = st.selectbox("Audit a ticker", choices,
+        index=choices.index(candidates.iloc[0].ticker) if not candidates.empty else 0)
+    records = history[history.ticker.eq(stock)].sort_values("fiscal_date", ascending=False)
+    row = records.iloc[0]
+    date = row.fiscal_date.date()
+    st.write(f"**{row['name']}** · {row.sector} · {row.industry} · fiscal year ended {date}")
+    score = f"{row.f_score:.0f}/9" if pd.notna(row.f_score) else "Incomplete"
+    passed = [description for key, description in SIGNALS.items() if row[key] == 1]
+    failed = [description for key, description in SIGNALS.items() if row[key] == 0]
+    st.metric("F-score", score, f"{int(row.signals_observed)} of 9 signals available", delta_color="off")
+    signal_table = {"Signal": list(SIGNALS.values())}
+    for _, record in records.iterrows():
+        signal_table[str(record.fiscal_date.date())] = [
+            "Unavailable" if pd.isna(record[key]) else "Pass" if record[key] == 1 else "Fail"
+            for key in SIGNALS]
+    st.dataframe(pd.DataFrame(signal_table), hide_index=True, width="stretch")
+    if passed:
+        st.write("**Strengths.** " + ". ".join(passed) + ".")
+    if failed:
+        st.write("**Weak spots.** " + ". ".join(failed) + ".")
+    st.caption("*The share-count proxy uses fiscal year-end ordinary shares where available and weighted-average shares "
+               "otherwise. Repurchases, dilution and corporate actions can affect this signal.")
+    st.dataframe(records[["fiscal_date", "financial_currency", "revenue", "gross_profit",
+                          "net_income", "cfo", "capex", "assets", "long_debt",
+                          "current_assets", "current_liabilities", "shares"]],
+                 hide_index=True, width="stretch")
+
+with methods:
+    st.markdown("""
+**Universe.** Up to 500 NYSE-listed companies at collection. The target is 350 large caps (USD 10B or more) and 150 mid-caps (USD 2B to under USD 10B). Each group is ordered by market cap.
+NYSE-listed international firms may appear. The screen excludes the pitch company ASTL.
+
+**Piotroski F-score.** Nine binary profitability, leverage/liquidity and efficiency signals.
+The cash-flow and ROA signals use beginning assets. The leverage signal uses average assets.
+A change in reported share count is a proxy for issuance, with a 0.5% tolerance. The collector prefers fiscal year-end ordinary shares.
+A complete score requires all nine signals and typically three balance-sheet years.
+
+**Valuation and cash discipline.** Annual EBIT / Yahoo enterprise value, annual free cash flow
+(operating cash flow less absolute capex) / market cap, net income / market cap,
+book equity / market cap, and cash-flow-based scaled total accruals
+((net income − operating cash flow) / average assets). Yahoo market values are from collection
+and use the latest annual numerators. Cross-currency valuation inputs are left blank.
+
+**Operating quality.** Gross profit / ending total assets, net income / beginning total assets,
+gross profit / revenue, and revenue / beginning total assets. Lower accruals score better.
+Current ratio, leverage, debt/equity, P/E and P/B are available for additional screening.
+
+**Ranking.** F-score is scaled to 100. Other components average peer percentiles.
+Value and operating quality each need at least two underlying percentiles. Every positively
+weighted component must be present. Benchmark groups are built before candidate filters,
+using companies eligible under the financials and real estate setting. The peer observation
+minimum applies separately to each ratio. Peer medians include the selected company when its ratio is available. Candidate labels are research signals for a
+single snapshot. Historical charts show reported fiscal-year fundamentals.
+
+**References.** Gray & Carlisle, *Quantitative Value* (2012).
+Piotroski, *Value Investing: The Use of Historical Financial Statement Information
+to Separate Winners from Losers* (2000). Data source: Yahoo Finance via yfinance.
+""")
+    if coverage is not None:
+        st.dataframe(coverage, hide_index=True, width="stretch")
+    st.dataframe(latest.groupby("sector", dropna=False).agg(
+        Companies=("ticker", "size"), Complete_F_scores=("f_score", "count"),
+        EBIT_EV_available=("ebit_ev", "count")).reset_index(), hide_index=True, width="stretch")

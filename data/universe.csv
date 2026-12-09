@@ -1,0 +1,501 @@
+symbol,longName,shortName,exchange,marketCap,currency,financialCurrency
+TSM,Taiwan Semiconductor Manufacturing Company Limited,Taiwan Semiconductor Manufactur,NYQ,1770817454080,USD,TWD
+LLY,Eli Lilly and Company,Eli Lilly and Company,NYQ,1253892816896,USD,USD
+BRK-A,Berkshire Hathaway Inc.,Berkshire Hathaway Inc.,NYQ,1215673794560,USD,USD
+JPM,JPMorgan Chase & Co.,JP Morgan Chase & Co.,NYQ,830382604288,USD,USD
+V,Visa Inc.,Visa Inc.,NYQ,820429586432,USD,USD
+XOM,ExxonMobil Holdings Corporation,ExxonMobil Holdings Corporation,NYQ,666177830912,USD,USD
+JNJ,Johnson & Johnson,Johnson & Johnson,NYQ,641740767232,USD,USD
+MA,Mastercard Incorporated,Mastercard Incorporated,NYQ,589524893696,USD,USD
+ABBV,AbbVie Inc.,AbbVie Inc.,NYQ,515330867200,USD,USD
+CVX,Chevron Corporation,Chevron Corporation,NYQ,414387732480,USD,USD
+KO,The Coca-Cola Company,Coca-Cola Company (The),NYQ,413326770176,USD,USD
+PG,The Procter & Gamble Company,Procter & Gamble Company (The),NYQ,409158221824,USD,USD
+GE,GE Aerospace,GE Aerospace,NYQ,357663768576,USD,USD
+HD,"The Home Depot, Inc.","Home Depot, Inc. (The)",NYQ,349866950656,USD,USD
+MRK,"Merck & Co., Inc.","Merck & Company, Inc.",NYQ,349843030016,USD,USD
+UNH,UnitedHealth Group Incorporated,UnitedHealth Group Incorporated,NYQ,322281406464,USD,USD
+BAC,Bank of America Corporation,Bank of America Corporation,NYQ,320445710336,USD,USD
+ORCL,Oracle Corporation,Oracle Corporation,NYQ,309744304128,USD,USD
+NVS,Novartis AG,Novartis AG,NYQ,295645118464,USD,USD
+AZN,AstraZeneca PLC,AstraZeneca PLC,NYQ,292287283200,USD,USD
+PM,Philip Morris International Inc.,Philip Morris International Inc,NYQ,292201168896,USD,USD
+SHEL,Shell plc,Shell PLC,NYQ,280171642880,USD,USD
+HSBC,HSBC Holdings plc,"HSBC Holdings, plc.",NYQ,279331799040,USD,USD
+RTX,RTX Corporation,RTX Corporation,NYQ,277471952896,USD,USD
+IBM,International Business Machines Corporation,International Business Machines,NYQ,268026806272,USD,USD
+MS,Morgan Stanley,Morgan Stanley,NYQ,263279116288,USD,USD
+CAT,Caterpillar Inc.,"Caterpillar, Inc.",NYQ,263057162240,USD,USD
+TMO,Thermo Fisher Scientific Inc.,Thermo Fisher Scientific Inc,NYQ,258027257856,USD,USD
+RY,Royal Bank of Canada,Royal Bank Of Canada,NYQ,257731117056,USD,CAD
+ANET,"Arista Networks, Inc.","Arista Networks, Inc.",NYQ,246363455488,USD,USD
+TM,Toyota Motor Corporation,Toyota Motor Corporation,NYQ,245306900480,USD,JPY
+SAP,SAP SE,SAP  SE,NYQ,239497396224,USD,EUR
+WFC,Wells Fargo & Company,Wells Fargo & Company,NYQ,238256865280,USD,USD
+GS,"The Goldman Sachs Group, Inc.","Goldman Sachs Group, Inc. (The)",NYQ,235423203328,USD,USD
+DIS,The Walt Disney Company,Walt Disney Company (The),NYQ,227458318336,USD,USD
+DELL,Dell Technologies Inc.,Dell Technologies Inc.,NYQ,225084080128,USD,USD
+MUFG,"Mitsubishi UFJ Financial Group, Inc.","Mitsubishi UFJ Financial Group,",NYQ,223836160000,USD,JPY
+BABA,Alibaba Group Holding Limited,Alibaba Group Holding Limited,NYQ,217957498880,USD,CNY
+AXP,American Express Company,American Express Company,NYQ,209024466944,USD,USD
+VZ,Verizon Communications Inc.,Verizon Communications Inc.,NYQ,200598568960,USD,USD
+MCD,McDonald's Corporation,McDonald's Corporation,NYQ,199243038720,USD,USD
+BHP,BHP Group Limited,BHP Group Limited,NYQ,196456169472,USD,USD
+GEV,GE Vernova Inc.,GE Vernova Inc.,NYQ,196255399936,USD,USD
+TTE,TotalEnergies SE,TotalEnergies SE,NYQ,191205507072,USD,USD
+APH,Amphenol Corporation,Amphenol Corporation,NYQ,190923276288,USD,USD
+C,Citigroup Inc.,"Citigroup, Inc.",NYQ,186293272576,USD,USD
+WELL,Welltower Inc.,Welltower Inc.,NYQ,185170460672,USD,USD
+NVO,Novo Nordisk A/S,Novo Nordisk A/S,NYQ,182811770880,USD,DKK
+TD,The Toronto-Dominion Bank,Toronto Dominion Bank (The),NYQ,182675423232,USD,CAD
+ABT,Abbott Laboratories,Abbott Laboratories,NYQ,181992423424,USD,USD
+DE,Deere & Company,Deere & Company,NYQ,178998919168,USD,USD
+NEE,"NextEra Energy, Inc.","NextEra Energy, Inc.",NYQ,178082267136,USD,USD
+BLK,"BlackRock, Inc.","BlackRock, Inc.",NYQ,175967043584,USD,USD
+UNP,Union Pacific Corporation,Union Pacific Corporation,NYQ,174145077248,USD,USD
+SAN,"Banco Santander, S.A.","Banco Santander, S.A. Sponsored",NYQ,167972651008,USD,EUR
+DHR,Danaher Corporation,Danaher Corporation,NYQ,162269380608,USD,USD
+PFE,Pfizer Inc.,"Pfizer, Inc.",NYQ,161704853504,USD,USD
+SCHW,The Charles Schwab Corporation,Charles Schwab Corporation (The,NYQ,161226391552,USD,USD
+COP,ConocoPhillips,ConocoPhillips,NYQ,160939442176,USD,USD
+BUD,Anheuser-Busch InBev SA/NV,Anheuser-Busch Inbev SA Sponsor,NYQ,154635698176,USD,USD
+SONY,Sony Group Corporation,Sony Group Corporation,NYQ,151192322048,USD,JPY
+TJX,"The TJX Companies, Inc.","TJX Companies, Inc. (The)",NYQ,150565027840,USD,USD
+T,AT&T Inc.,AT&T Inc.,NYQ,150425452544,USD,USD
+HDB,HDFC Bank Limited,HDFC Bank Limited,NYQ,145962713088,USD,INR
+SMFG,"Sumitomo Mitsui Financial Group, Inc.",Sumitomo Mitsui Financial Group,NYQ,144699260928,USD,JPY
+ACN,Accenture plc,Accenture plc,NYQ,143962718208,USD,USD
+UL,Unilever PLC,Unilever PLC,NYQ,143694233600,USD,EUR
+LMT,Lockheed Martin Corporation,Lockheed Martin Corporation,NYQ,143641001984,USD,USD
+CB,Chubb Limited,Chubb Limited,NYQ,142179319808,USD,USD
+CRM,"Salesforce, Inc.","Salesforce, Inc.",NYQ,139116920832,USD,USD
+SPGI,S&P Global Inc.,S&P Global Inc.,NYQ,137693806592,USD,USD
+UBS,UBS Group AG,UBS Group AG Registered,NYQ,134937288704,USD,USD
+IBN,ICICI Bank Limited,ICICI Bank Limited,NYQ,134787768320,USD,INR
+PGR,The Progressive Corporation,Progressive Corporation (The),NYQ,133367816192,USD,USD
+SPOT,Spotify Technology S.A.,Spotify Technology S.A.,NYQ,133254479872,USD,EUR
+RIO,Rio Tinto Group,Rio Tinto Plc,NYQ,132396908544,USD,USD
+BBVA,"Banco Bilbao Vizcaya Argentaria, S.A.",Banco Bilbao Vizcaya Argentaria,NYQ,131954122752,USD,EUR
+LOW,"Lowe's Companies, Inc.","Lowe's Companies, Inc.",NYQ,131930415104,USD,USD
+ETN,Eaton Corporation plc,"Eaton Corporation, PLC",NYQ,130753560576,USD,USD
+MO,"Altria Group, Inc.","Altria Group, Inc.",NYQ,130679603200,USD,USD
+SCCO,Southern Copper Corporation,Southern Copper Corporation,NYQ,129666457600,USD,USD
+BA,The Boeing Company,Boeing Company (The),NYQ,128693862400,USD,USD
+BTI,British American Tobacco p.l.c.,British American Tobacco  Indus,NYQ,128558915584,USD,GBP
+BMY,Bristol-Myers Squibb Company,Bristol-Myers Squibb Company,NYQ,127448752128,USD,USD
+UBER,"Uber Technologies, Inc.","Uber Technologies, Inc.",NYQ,125719666688,USD,USD
+NET,"Cloudflare, Inc.","Cloudflare, Inc.",NYQ,125293936640,USD,USD
+MCK,McKesson Corporation,McKesson Corporation,NYQ,123932344320,USD,USD
+PH,Parker-Hannifin Corporation,Parker-Hannifin Corporation,NYQ,121796894720,USD,USD
+PLD,"Prologis, Inc.","Prologis, Inc.",NYQ,123770101760,USD,USD
+NEM,Newmont Corporation,Newmont Corporation,NYQ,119070760960,USD,USD
+SYK,Stryker Corporation,Stryker Corporation,NYQ,116434345984,USD,USD
+MFG,"Mizuho Financial Group, Inc.","Mizuho Financial Group, Inc. Sp",NYQ,116043079680,USD,JPY
+BP,BP p.l.c.,BP p.l.c.,NYQ,115572219904,USD,USD
+MDT,Medtronic plc,Medtronic plc.,NYQ,114054774784,USD,USD
+SO,The Southern Company,Southern Company (The),NYQ,110069235712,USD,USD
+BMO,Bank of Montreal,Bank Of Montreal,NYQ,109176422400,USD,CAD
+ENB,Enbridge Inc.,Enbridge Inc,NYQ,108381986816,USD,CAD
+CVS,CVS Health Corporation,CVS Health Corporation,NYQ,107168759808,USD,USD
+PBR,Petróleo Brasileiro S.A. - Petrobras,Petroleo Brasileiro S.A. Petrob,NYQ,105816498176,USD,BRL
+COF,Capital One Financial Corporation,Capital One Financial Corporati,NYQ,104462254080,USD,USD
+SNOW,Snowflake Inc.,Snowflake Inc.,NYQ,104095883264,USD,USD
+GSK,GSK plc,GSK plc,NYQ,103535017984,USD,GBP
+ICE,"Intercontinental Exchange, Inc.",Intercontinental Exchange Inc.,NYQ,102880247808,USD,USD
+GD,General Dynamics Corporation,General Dynamics Corporation,NYQ,102528286720,USD,USD
+MRSH,"Marsh & McLennan Companies, Inc.",Marsh,NYQ,101365391360,USD,USD
+DUK,Duke Energy Corporation,Duke Energy Corporation (Holdin,NYQ,101190541312,USD,USD
+BNS,The Bank of Nova Scotia,Bank Nova Scotia Halifax Pfd 3,NYQ,100072431616,USD,CAD
+MPC,Marathon Petroleum Corporation,Marathon Petroleum Corporation,NYQ,99628081152,USD,USD
+MMM,3M Company,3M Company,NYQ,99589283840,USD,USD
+HCA,"HCA Healthcare, Inc.","HCA Healthcare, Inc.",NYQ,99443269632,USD,USD
+PSX,Phillips 66,Phillips 66,NYQ,97389363200,USD,USD
+CM,Canadian Imperial Bank of Commerce,Canadian Imperial Bank of Comme,NYQ,97129209856,USD,CAD
+CNQ,Canadian Natural Resources Limited,Canadian Natural Resources Limi,NYQ,97096048640,USD,CAD
+WM,"Waste Management, Inc.","Waste Management, Inc.",NYQ,97086537728,USD,USD
+VLO,Valero Energy Corporation,Valero Energy Corporation,NYQ,96929062912,USD,USD
+UPS,"United Parcel Service, Inc.","United Parcel Service, Inc.",NYQ,96897220608,USD,USD
+PWR,"Quanta Services, Inc.","Quanta Services, Inc.",NYQ,96480083968,USD,USD
+BNY,The Bank of New York Mellon Corporation,The Bank of New York Mellon Cor,NYQ,95840927744,USD,USD
+BX,Blackstone Inc.,Blackstone Inc.,NYQ,146804047872,USD,USD
+BN,Brookfield Corporation,Brookfield Corporation Ltd.,NYQ,94023467008,USD,USD
+EQNR,Equinor ASA,Equinor ASA,NYQ,93835313152,USD,USD
+AEM,Agnico Eagle Mines Limited,Agnico Eagle Mines Limited,NYQ,93652492288,USD,USD
+GLW,Corning Incorporated,Corning Incorporated,NYQ,93470629888,USD,USD
+WAT,Waters Corporation,Waters Corporation,NYQ,93414457344,USD,USD
+HWM,Howmet Aerospace Inc.,Howmet Aerospace Inc.,NYQ,92722495488,USD,USD
+WMB,"The Williams Companies, Inc.","Williams Companies, Inc. (The)",NYQ,91689844736,USD,USD
+MSI,"Motorola Solutions, Inc.","Motorola Solutions, Inc.",NYQ,91017986048,USD,USD
+TT,Trane Technologies plc,Trane Technologies plc,NYQ,90460692480,USD,USD
+RCL,Royal Caribbean Cruises Ltd.,Royal Caribbean Cruises Ltd.,NYQ,89958490112,USD,USD
+EMR,Emerson Electric Co.,Emerson Electric Company,NYQ,88576958464,USD,USD
+AMT,American Tower Corporation,American Tower Corporation (REI,NYQ,88416518144,USD,USD
+NOW,"ServiceNow, Inc.","ServiceNow, Inc.",NYQ,87164272640,USD,USD
+ECL,Ecolab Inc.,Ecolab Inc.,NYQ,86891724800,USD,USD
+SHW,The Sherwin-Williams Company,Sherwin-Williams Company (The),NYQ,86763937792,USD,USD
+USB,U.S. Bancorp,U.S. Bancorp,NYQ,86278021120,USD,USD
+MCO,Moody's Corporation,Moody's Corporation,NYQ,85946507264,USD,USD
+ING,ING Groep N.V.,"ING Group, N.V.",NYQ,85536784384,USD,EUR
+BAM,Brookfield Asset Management Ltd.,Brookfield Asset Management Inc,NYQ,85374631936,USD,USD
+ELV,"Elevance Health, Inc.","Elevance Health, Inc.",NYQ,83771351040,USD,USD
+JCI,Johnson Controls International plc,Johnson Controls International ,NYQ,83589824512,USD,USD
+TRV,"The Travelers Companies, Inc.","The Travelers Companies, Inc.",NYQ,83241009152,USD,USD
+KKR,KKR & Co. Inc.,KKR & Co. Inc.,NYQ,85281792000,USD,USD
+NGG,National Grid plc,"National Grid Transco, PLC Nati",NYQ,82734080000,USD,GBP
+PNC,"The PNC Financial Services Group, Inc.","PNC Financial Services Group, I",NYQ,82509987840,USD,USD
+NOC,Northrop Grumman Corporation,Northrop Grumman Corporation,NYQ,81279361024,USD,USD
+ITW,Illinois Tool Works Inc.,Illinois Tool Works Inc.,NYQ,81193099264,USD,USD
+CP,Canadian Pacific Kansas City Limited,Canadian Pacific Kansas City Li,NYQ,80570933248,USD,CAD
+SU,Suncor Energy Inc.,Suncor Energy  Inc.,NYQ,79779840000,USD,CAD
+EPD,Enterprise Products Partners L.P.,Enterprise Products Partners L.,NYQ,79708119040,USD,USD
+CL,Colgate-Palmolive Company,Colgate-Palmolive Company,NYQ,79070740480,USD,USD
+EOG,"EOG Resources, Inc.","EOG Resources, Inc.",NYQ,77829668864,USD,USD
+TGT,Target Corporation,Target Corporation,NYQ,77767516160,USD,USD
+FCX,Freeport-McMoRan Inc.,"Freeport-McMoRan, Inc.",NYQ,77328703488,USD,USD
+E,Eni S.p.A.,ENI S.p.A.,NYQ,76197240832,USD,EUR
+RSG,"Republic Services, Inc.","Republic Services, Inc.",NYQ,75992358912,USD,USD
+AMX,"América Móvil, S.A.B. de C.V.","America Movil, S.A.B. de C.V.",NYQ,75898380288,USD,MXN
+ITUB,Itaú Unibanco Holding S.A.,Itau Unibanco Banco Holding SA,NYQ,75170217984,USD,BRL
+CNI,Canadian National Railway Company,Canadian National Railway Compa,NYQ,75064442880,USD,CAD
+RELX,RELX PLC,RELX PLC PLC,NYQ,74907238400,USD,GBP
+SPG,"Simon Property Group, Inc.","Simon Property Group, Inc.",NYQ,87763148800,USD,USD
+NSC,Norfolk Southern Corporation,Norfolk Southern Corporation,NYQ,74071842816,USD,USD
+KMI,"Kinder Morgan, Inc.","Kinder Morgan, Inc.",NYQ,73314107392,USD,USD
+ASX,"ASE Technology Holding Co., Ltd.","ASE Technology Holding Co., Ltd",NYQ,72805785600,USD,TWD
+AJG,Arthur J. Gallagher & Co.,Arthur J. Gallagher & Co.,NYQ,72757755904,USD,USD
+RACE,Ferrari N.V.,Ferrari N.V.,NYQ,72364318720,USD,EUR
+URI,"United Rentals, Inc.","United Rentals, Inc.",NYQ,72347672576,USD,USD
+BCS,Barclays PLC,Barclays PLC,NYQ,72218828800,USD,GBP
+FDX,FedEx Corporation,FedEx Corporation,NYQ,71936679936,USD,USD
+SLB,SLB N.V.,SLB Limited,NYQ,71735033856,USD,USD
+VRT,Vertiv Holdings Co,"Vertiv Holdings, LLC",NYQ,71247724544,USD,USD
+TAK,Takeda Pharmaceutical Company Limited,Takeda Pharmaceutical Company L,NYQ,71150379008,USD,JPY
+CI,The Cigna Group,The Cigna Group,NYQ,70668754944,USD,USD
+AON,Aon plc,Aon plc,NYQ,70639853568,USD,USD
+APO,"Apollo Global Management, Inc.","Apollo Global Management, Inc. ",NYQ,70326427648,USD,USD
+LYG,Lloyds Banking Group plc,Lloyds Banking Group Plc,NYQ,70194069504,USD,GBP
+MFC,Manulife Financial Corporation,Manulife Financial Corporation,NYQ,69816377344,USD,CAD
+TDG,TransDigm Group Incorporated,Transdigm Group Incorporated,NYQ,69765267456,USD,USD
+TRP,TC Energy Corporation,TC Energy Corporation,NYQ,69642117120,USD,CAD
+APD,"Air Products and Chemicals, Inc.","Air Products and Chemicals, Inc",NYQ,68816715776,USD,USD
+COR,"Cencora, Inc.","Cencora, Inc.",NYQ,68468187136,USD,USD
+GWW,"W.W. Grainger, Inc.","W.W. Grainger, Inc.",NYQ,68453519360,USD,USD
+TRGP,Targa Resources Corp.,"Targa Resources, Inc.",NYQ,67039432704,USD,USD
+LNG,"Cheniere Energy, Inc.","Cheniere Energy, Inc.",NYQ,66039545856,USD,USD
+ALL,The Allstate Corporation,Allstate Corporation (The),NYQ,65608765440,USD,USD
+WPM,Wheaton Precious Metals Corp.,Wheaton Precious Metals Corp,NYQ,65230614528,USD,USD
+DLR,"Digital Realty Trust, Inc.","Digital Realty Trust, Inc.",NYQ,65664045056,USD,USD
+CRH,CRH plc,CRH PLC,NYQ,63735754752,USD,USD
+BSX,Boston Scientific Corporation,Boston Scientific Corporation,NYQ,63588392960,USD,USD
+NU,Nu Holdings Ltd.,Nu Holdings Ltd.,NYQ,63046098944,USD,USD
+PSA,Public Storage,Public Storage,NYQ,62766321664,USD,USD
+MET,"MetLife, Inc.","MetLife, Inc.",NYQ,62247194624,USD,USD
+HPE,Hewlett Packard Enterprise Company,Hewlett Packard Enterprise Comp,NYQ,62049402880,USD,USD
+CAH,"Cardinal Health, Inc.","Cardinal Health, Inc.",NYQ,61819809792,USD,USD
+AFL,Aflac Incorporated,AFLAC Incorporated,NYQ,61593419776,USD,USD
+NWG,NatWest Group plc,NatWest Group plc,NYQ,61233577984,USD,GBP
+EW,Edwards Lifesciences Corporation,Edwards Lifesciences Corporatio,NYQ,61128249344,USD,USD
+DB,Deutsche Bank Aktiengesellschaft,Deutsche Bank AG,NYQ,61024194560,USD,EUR
+CMI,Cummins Inc.,Cummins Inc.,NYQ,60549890048,USD,USD
+TEL,TE Connectivity plc,TE Connectivity plc,NYQ,60211707904,USD,USD
+B,Barrick Mining Corporation,Barrick Mining Corporation,NYQ,59966263296,USD,USD
+NUE,Nucor Corporation,Nucor Corporation,NYQ,59884638208,USD,USD
+MPLX,MPLX LP,MPLX LP,NYQ,59201298432,USD,USD
+D,"Dominion Energy, Inc.","Dominion Energy, Inc.",NYQ,59150819328,USD,USD
+OKE,"ONEOK, Inc.","ONEOK, Inc.",NYQ,58764283904,USD,USD
+DEO,Diageo plc,Diageo plc,NYQ,58252144640,USD,USD
+BDX,"Becton, Dickinson and Company","Becton, Dickinson and Company",NYQ,57340960768,USD,USD
+BE,Bloom Energy Corporation,Bloom Energy Corporation,NYQ,57236180992,USD,USD
+O,Realty Income Corporation,Realty Income Corporation,NYQ,56553156608,USD,USD
+GRMN,Garmin Ltd.,Garmin Ltd.,NYQ,55241887744,USD,USD
+CVNA,Carvana Co.,Carvana Co.,NYQ,83781648384,USD,USD
+OXY,Occidental Petroleum Corporation,Occidental Petroleum Corporatio,NYQ,54394273792,USD,USD
+AME,"AMETEK, Inc.","AMETEK, Inc.",NYQ,54334607360,USD,USD
+INFY,Infosys Limited,Infosys Limited,NYQ,54319349760,USD,USD
+DAL,"Delta Air Lines, Inc.","Delta Air Lines, Inc.",NYQ,54040924160,USD,USD
+SRE,Sempra,DBA Sempra,NYQ,53755551744,USD,USD
+TFC,Truist Financial Corporation,Truist Financial Corporation,NYQ,53272813568,USD,USD
+FNV,Franco-Nevada Corporation,Franco-Nevada Corporation,NYQ,52409348096,USD,USD
+NKE,"NIKE, Inc.","Nike, Inc.",NYQ,52357136384,USD,USD
+CVE,Cenovus Energy Inc.,Cenovus Energy Inc,NYQ,51989159936,USD,CAD
+CMG,"Chipotle Mexican Grill, Inc.","Chipotle Mexican Grill, Inc.",NYQ,51610976256,USD,USD
+A,"Agilent Technologies, Inc.","Agilent Technologies, Inc.",NYQ,51505164288,USD,USD
+ETR,Entergy Corporation,Entergy Corporation,NYQ,51137056768,USD,USD
+KEYS,"Keysight Technologies, Inc.",Keysight Technologies Inc.,NYQ,51083833344,USD,USD
+HUM,Humana Inc.,Humana Inc.,NYQ,50923778048,USD,USD
+VMRK,"AvalonBay Communities, Inc.",Vivmark Residential,NYQ,50749304832,USD,USD
+FERG,Ferguson Enterprises Inc.,Ferguson Enterprises Inc.,NYQ,50313781248,USD,USD
+HEI,HEICO Corporation,Heico Corporation,NYQ,50251173888,USD,USD
+RBLX,Roblox Corporation,Roblox Corporation,NYQ,50128564224,USD,USD
+DVN,Devon Energy Corporation,Devon Energy Corporation,NYQ,49520586752,USD,USD
+WAB,Westinghouse Air Brake Technologies Corporation,Westinghouse Air Brake Technolo,NYQ,49199661056,USD,USD
+AZO,"AutoZone, Inc.","AutoZone, Inc.",NYQ,49084686336,USD,USD
+LHX,"L3Harris Technologies, Inc.","L3Harris Technologies, Inc.",NYQ,49063895040,USD,USD
+MT,ArcelorMittal S.A.,Arcelor Mittal NY Registry Shar,NYQ,47732830208,USD,USD
+COHR,Coherent Corp.,Coherent Corp.,NYQ,47419768832,USD,USD
+MSCI,MSCI Inc.,MSCI Inc.,NYQ,47373041664,USD,USD
+VYLR,Vylor Inc.,Vylor Inc.,NYQ,47124942848,USD,USD
+VTR,"Ventas, Inc.","Ventas, Inc.",NYQ,46953926656,USD,USD
+XYZ,"Block, Inc.","Block, Inc.",NYQ,46862540800,USD,USD
+VST,Vistra Corp.,Vistra Corp.,NYQ,46510645248,USD,USD
+F,Ford Motor Company,Ford Motor Company,NYQ,46001868800,USD,USD
+LYV,"Live Nation Entertainment, Inc.","Live Nation Entertainment, Inc.",NYQ,45619064832,USD,USD
+VIK,Viking Holdings Ltd,Viking Holdings Ltd,NYQ,45618143232,USD,USD
+UI,Ubiquiti Inc.,Ubiquiti Inc.,NYQ,45384409088,USD,USD
+YUM,"Yum! Brands, Inc.","Yum! Brands, Inc.",NYQ,45373267968,USD,USD
+VEEV,Veeva Systems Inc.,Veeva Systems Inc.,NYQ,45236277248,USD,USD
+NOK,Nokia Oyj,Nokia Corporation Sponsored,NYQ,45214896128,USD,EUR
+WCN,"Waste Connections, Inc.","Waste Connections, Inc.",NYQ,45008789504,USD,USD
+TEVA,Teva Pharmaceutical Industries Limited,Teva Pharmaceutical Industries ,NYQ,44841152512,USD,USD
+SE,Sea Limited,Sea Limited,NYQ,44699123712,USD,USD
+HMC,"Honda Motor Co., Ltd.","Honda Motor Company, Ltd.",NYQ,44432302080,USD,JPY
+CARR,Carrier Global Corporation,Carrier Global Corporation,NYQ,44319735808,USD,USD
+FITB,Fifth Third Bancorp,Fifth Third Bancorp,NYQ,44152131584,USD,USD
+ED,"Consolidated Edison, Inc.","Consolidated Edison, Inc.",NYQ,44130066432,USD,USD
+ROK,"Rockwell Automation, Inc.","Rockwell Automation, Inc.",NYQ,43827736576,USD,USD
+RKT,"Rocket Companies, Inc.","Rocket Companies, Inc.",NYQ,43788742656,USD,USD
+VALE,Vale S.A.,VALE S.A.,NYQ,43664138240,USD,BRL
+STT,State Street Corporation,State Street Corporation,NYQ,43157020672,USD,USD
+IQV,IQVIA Holdings Inc.,"IQVIA Holdings, Inc.",NYQ,42961711104,USD,USD
+FMX,"Fomento Económico Mexicano, S.A.B. de C.V.",Fomento Economico Mexicano S.A.,NYQ,42922459136,USD,MXN
+ABEV,Ambev S.A.,Ambev S.A.,NYQ,42696822784,USD,BRL
+AMP,"Ameriprise Financial, Inc.","Ameriprise Financial, Inc.",NYQ,42546794496,USD,USD
+AU,AngloGold Ashanti plc,AngloGold Ashanti PLC,NYQ,42443567104,USD,USD
+HLN,Haleon plc,Haleon plc,NYQ,41657950208,USD,GBP
+AIG,"American International Group, Inc.","American International Group, I",NYQ,40847798272,USD,USD
+KB,KB Financial Group Inc.,KB Financial Group Inc,NYQ,40761896960,USD,KRW
+EL,The Estée Lauder Companies Inc.,"Estee Lauder Companies, Inc. (T",NYQ,40733188096,USD,USD
+FIX,"Comfort Systems USA, Inc.","Comfort Systems USA, Inc.",NYQ,40579448832,USD,USD
+CBRE,"CBRE Group, Inc.",CBRE Group Inc,NYQ,40482926592,USD,USD
+PRU,"Prudential Financial, Inc.","Prudential Financial, Inc.",NYQ,40353951744,USD,USD
+CCL,Carnival Corporation Ltd.,Carnival Corporation Ltd.,NYQ,40069382144,USD,USD
+KR,The Kroger Co.,Kroger Company (The),NYQ,39713959936,USD,USD
+DHI,"D.R. Horton, Inc.","D.R. Horton, Inc.",NYQ,39687098368,USD,USD
+CHT,"Chunghwa Telecom Co., Ltd.","Chunghwa Telecom Co., Ltd.",NYQ,39570731008,USD,TWD
+MLM,"Martin Marietta Materials, Inc.","Martin Marietta Materials, Inc.",NYQ,39411732480,USD,USD
+SLF,Sun Life Financial Inc.,Sun Life Financial Inc.,NYQ,38995058688,USD,CAD
+WEC,"WEC Energy Group, Inc.","WEC Energy Group, Inc.",NYQ,38850703360,USD,USD
+P,"Everpure, Inc.","Everpure, Inc.",NYQ,37747982336,USD,USD
+PEG,Public Service Enterprise Group Incorporated,Public Service Enterprise Group,NYQ,37717680128,USD,USD
+CIEN,Ciena Corporation,Ciena Corporation,NYQ,37472903168,USD,USD
+STM,STMicroelectronics N.V.,STMicroelectronics N.V.,NYQ,37317611520,USD,USD
+VMC,Vulcan Materials Company,Vulcan Materials Company (Holdi,NYQ,37300740096,USD,USD
+BIP,Brookfield Infrastructure Partners Inc.,Brookfield Infrastructure Partn,NYQ,52754735104,USD,USD
+CCI,Crown Castle Inc.,Crown Castle Inc.,NYQ,37127487488,USD,USD
+BSBR,Banco Santander (Brasil) S.A.,Banco Santander Brasil SA,NYQ,36166246400,USD,BRL
+ALC,Alcon Inc.,Alcon Inc.,NYQ,36005978112,USD,USD
+IX,ORIX Corporation,ORIX Corporation,NYQ,35974426624,USD,JPY
+HSY,The Hershey Company,The Hershey Company,NYQ,35830784000,USD,USD
+HIG,"The Hartford Insurance Group, Inc.","The Hartford Insurance Group, I",NYQ,35664924672,USD,USD
+SN,"SharkNinja, Inc.","SharkNinja, Inc.",NYQ,35077099520,USD,USD
+GFI,Gold Fields Limited,Gold Fields Limited,NYQ,34944827392,USD,USD
+SUNB,"Sunbelt Rentals Holdings, Inc.","Sunbelt Rentals Holdings, Inc.",NYQ,34907873280,USD,USD
+UMC,United Microelectronics Corporation,United Microelectronics Corpora,NYQ,34255085568,USD,TWD
+MTD,Mettler-Toledo International Inc.,"Mettler-Toledo International, I",NYQ,34066294784,USD,USD
+ZTS,Zoetis Inc.,Zoetis Inc.,NYQ,33878640640,USD,USD
+IR,Ingersoll Rand Inc.,Ingersoll Rand Inc.,NYQ,33832140800,USD,USD
+RMD,ResMed Inc.,ResMed Inc.,NYQ,33500295168,USD,USD
+EXR,Extra Space Storage Inc.,Extra Space Storage Inc,NYQ,34852093952,USD,USD
+SKYD,Skydance Corporation,Skydance Corporation,NYQ,32535234560,USD,USD
+SHG,"Shinhan Financial Group Co., Ltd.",Shinhan Financial Group Co Ltd,NYQ,32028862464,USD,KRW
+EQT,EQT Corporation,EQT Corporation,NYQ,31971831808,USD,USD
+CNC,Centene Corporation,Centene Corporation,NYQ,31862577152,USD,USD
+NTR,Nutrien Ltd.,Nutrien Ltd.,NYQ,31809425408,USD,USD
+IRM,Iron Mountain Incorporated,Iron Mountain Incorporated (Del,NYQ,31778865152,USD,USD
+PUK,Prudential plc,Prudential Public Limited Compa,NYQ,31582803968,USD,USD
+PCG,PG&E Corporation,Pacific Gas & Electric Co.,NYQ,31560816640,USD,USD
+LH,Labcorp Holdings Inc.,Labcorp Holdings Inc.,NYQ,31374055424,USD,USD
+CPNG,"Coupang, Inc.","Coupang, Inc.",NYQ,31365208064,USD,USD
+AWK,"American Water Works Company, Inc.","American Water Works Company, I",NYQ,31293278208,USD,USD
+TS,Tenaris S.A.,Tenaris S.A.,NYQ,30834399232,USD,USD
+FTS,Fortis Inc.,Fortis Inc.,NYQ,30690099200,USD,CAD
+AEE,Ameren Corporation,Ameren Corporation,NYQ,30615441408,USD,USD
+ARES,Ares Management Corporation,Ares Management Corporation,NYQ,44638154752,USD,USD
+TDY,Teledyne Technologies Incorporated,Teledyne Technologies Incorpora,NYQ,30544240640,USD,USD
+PBA,Pembina Pipeline Corporation,Pembina Pipeline Corp.,NYQ,30411288576,USD,CAD
+ADM,Archer-Daniels-Midland Company,Archer-Daniels-Midland Company,NYQ,30344607744,USD,USD
+RJF,"Raymond James Financial, Inc.","Raymond James Financial, Inc.",NYQ,30301460480,USD,USD
+DGX,Quest Diagnostics Incorporated,Quest Diagnostics Incorporated,NYQ,29695248384,USD,USD
+CPAY,"Corpay, Inc.","Corpay, Inc.",NYQ,29486534656,USD,USD
+DG,Dollar General Corporation,Dollar General Corporation,NYQ,29410418688,USD,USD
+EME,"EMCOR Group, Inc.","EMCOR Group, Inc.",NYQ,29204785152,USD,USD
+CQP,"Cheniere Energy Partners, L.P.","Cheniere Energy Partners, LP",NYQ,29178996736,USD,USD
+KHC,The Kraft Heinz Company,The Kraft Heinz Company,NYQ,29157707776,USD,USD
+BAP,Credicorp Ltd.,Credicorp Ltd.,NYQ,28934047744,USD,PEN
+ATO,Atmos Energy Corporation,Atmos Energy Corporation,NYQ,28871135232,USD,USD
+VG,"Venture Global, Inc.","Venture Global, Inc.",NYQ,28852258816,USD,USD
+VLTO,Veralto Corporation,Veralto Corp,NYQ,28766107648,USD,USD
+MTB,M&T Bank Corporation,M&T Bank Corporation,NYQ,28762906624,USD,USD
+PHG,Koninklijke Philips N.V.,Koninklijke Philips N.V. NY Reg,NYQ,28751628288,USD,EUR
+CCJ,Cameco Corporation,Cameco Corporation,NYQ,28705980416,USD,CAD
+ATI,ATI Inc.,ATI Inc.,NYQ,28548575232,USD,USD
+DTE,DTE Energy Company,DTE Energy Company,NYQ,28518342656,USD,USD
+WRB,W. R. Berkley Corporation,W.R. Berkley Corporation,NYQ,28420956160,USD,USD
+OTIS,Otis Worldwide Corporation,Otis Worldwide Corporation,NYQ,28081209344,USD,USD
+TWLO,Twilio Inc.,Twilio Inc.,NYQ,27994480640,USD,USD
+TECK,Teck Resources Limited,Teck Resources Ltd,NYQ,27931754496,USD,CAD
+CNP,"CenterPoint Energy, Inc.","CenterPoint Energy, Inc (Holdin",NYQ,27661965312,USD,USD
+QSR,Restaurant Brands International Inc.,Restaurant Brands International,NYQ,36305051648,USD,USD
+DOV,Dover Corporation,Dover Corporation,NYQ,27615055872,USD,USD
+BBD,Banco Bradesco S.A.,Banco Bradesco Sa,NYQ,27578482688,USD,BRL
+HPQ,HP Inc.,HP Inc.,NYQ,27557660672,USD,USD
+PPG,"PPG Industries, Inc.","PPG Industries, Inc.",NYQ,27201626112,USD,USD
+FE,FirstEnergy Corp.,FirstEnergy Corp.,NYQ,27166271488,USD,USD
+AER,AerCap Holdings N.V.,AerCap Holdings N.V.,NYQ,26963382272,USD,USD
+ES,Eversource Energy,Eversource Energy (D/B/A),NYQ,26811709440,USD,USD
+VICI,VICI Properties Inc.,VICI Properties Inc.,NYQ,26778400768,USD,USD
+DRI,"Darden Restaurants, Inc.","Darden Restaurants, Inc.",NYQ,26463068160,USD,USD
+IHG,InterContinental Hotels Group PLC,Intercontinental Hotels Group,NYQ,26449653760,USD,USD
+CHD,"Church & Dwight Co., Inc.","Church & Dwight Company, Inc.",NYQ,26442670080,USD,USD
+EXPD,"Expeditors International of Washington, Inc.",Expeditors International of Was,NYQ,26325665792,USD,USD
+EC,Ecopetrol S.A.,Ecopetrol S.A.,NYQ,26273566720,USD,COP
+KNX,Knight-Swift Transportation Holdings Inc.,Knight-Swift Transportation Hol,NYQ,9974973440,USD,USD
+BWA,BorgWarner Inc.,BorgWarner Inc.,NYQ,9938288640,USD,USD
+CTRE,"CareTrust REIT, Inc.","CareTrust REIT, Inc.",NYQ,9922407424,USD,USD
+CUBE,,CubeSmart,NYQ,9944827904,USD,USD
+BIO,"Bio-Rad Laboratories, Inc.","Bio-Rad Laboratories, Inc.",NYQ,9896603648,USD,USD
+YMM,Full Truck Alliance Co. Ltd.,Full Truck Alliance Co. Ltd.,NYQ,9894159360,USD,CNY
+SF,Stifel Financial Corp.,Stifel Financial Corporation,NYQ,9854105600,USD,USD
+HNGE,"Hinge Health, Inc.","Hinge Health, Inc.",NYQ,9781001216,USD,USD
+AYI,Acuity Inc.,Acuity Inc.,NYQ,9747851264,USD,USD
+SARO,"StandardAero, Inc.","StandardAero, Inc.",NYQ,9722215424,USD,USD
+CPT,Camden Property Trust,Camden Property Trust,NYQ,9698753536,USD,USD
+HMY,Harmony Gold Mining Company Limited,Harmony Gold Mining Company Lim,NYQ,9693938688,USD,ZAR
+RHP,"Ryman Hospitality Properties, Inc.","Ryman Hospitality Properties, I",NYQ,9673061376,USD,USD
+ALB,Albemarle Corporation,Albemarle Corporation,NYQ,9657925632,USD,USD
+AA,Alcoa Corporation,Alcoa Corporation,NYQ,9632261120,USD,USD
+FRT,Federal Realty Investment Trust,Federal Realty Investment Trust,NYQ,9684717568,USD,USD
+DOCN,"DigitalOcean Holdings, Inc.","DigitalOcean Holdings, Inc.",NYQ,9521163264,USD,USD
+UHAL-B,U-Haul Holding Company,U-Haul Holding Company Series N,NYQ,9515691008,USD,USD
+STLA,Stellantis N.V.,Stellantis N.V.,NYQ,9498030080,USD,EUR
+ADC,Agree Realty Corporation,Agree Realty Corporation,NYQ,9497965568,USD,USD
+ORI,Old Republic International Corporation,Old Republic International Corp,NYQ,9450835968,USD,USD
+JEF,Jefferies Financial Group Inc.,Jefferies Financial Group Inc.,NYQ,9441718272,USD,USD
+HLI,"Houlihan Lokey, Inc.","Houlihan Lokey, Inc.",NYQ,9352457216,USD,USD
+BRX,Brixmor Property Group Inc.,Brixmor Property Group Inc.,NYQ,9304369152,USD,USD
+AVTR,"Avantor, Inc.","Avantor, Inc.",NYQ,9290112000,USD,USD
+SNAP,Snap Inc.,Snap Inc.,NYQ,9202654208,USD,USD
+KNSL,"Kinsale Capital Group, Inc.","Kinsale Capital Group, Inc.",NYQ,9161546752,USD,USD
+ARW,"Arrow Electronics, Inc.","Arrow Electronics, Inc.",NYQ,9152931840,USD,USD
+FIG,"Figma, Inc.","Figma, Inc.",NYQ,9137921024,USD,USD
+TIMB,TIM S.A.,TIM S.A.,NYQ,9103139840,USD,BRL
+MUSA,Murphy USA Inc.,Murphy USA Inc.,NYQ,9074028544,USD,USD
+SSB,SouthState Bank Corporation,SouthState Bank Corporation,NYQ,8998076416,USD,USD
+WMS,"Advanced Drainage Systems, Inc.","Advanced Drainage Systems, Inc.",NYQ,8965128192,USD,USD
+ATR,"AptarGroup, Inc.","AptarGroup, Inc.",NYQ,8925168640,USD,USD
+HL,Hecla Mining Company,Hecla Mining Company,NYQ,8921202688,USD,USD
+LEVI,Levi Strauss & Co.,Levi Strauss & Co,NYQ,8908001280,USD,USD
+ZETA,Zeta Global Holdings Corp.,Zeta Global Holdings Corp.,NYQ,8897636352,USD,USD
+ONTO,Onto Innovation Inc.,Onto Innovation Inc.,NYQ,8854812672,USD,USD
+ESTC,Elastic N.V.,Elastic N.V.,NYQ,8842804224,USD,USD
+AOS,A. O. Smith Corporation,A.O. Smith Corporation,NYQ,8794517504,USD,USD
+GGB,Gerdau S.A.,Gerdau S.A.,NYQ,8767439872,USD,BRL
+HBM,Hudbay Minerals Inc.,Hudbay Minerals Inc.,NYQ,8758653952,USD,USD
+NCLH,Norwegian Cruise Line Holdings Ltd.,Norwegian Cruise Line Holdings ,NYQ,8758382592,USD,USD
+HUBS,"HubSpot, Inc.","HubSpot, Inc.",NYQ,8749540352,USD,USD
+ALV,"Autoliv, Inc.","Autoliv, Inc.",NYQ,8739452928,USD,USD
+COMP,"Compass, Inc.","Compass, Inc.",NYQ,8688803840,USD,USD
+PRI,"Primerica, Inc.","Primerica, Inc.",NYQ,8593250304,USD,USD
+PRMB,Primo Brands Corporation,Primo Brands Corporation,NYQ,8586766336,USD,USD
+MHK,"Mohawk Industries, Inc.","Mohawk Industries, Inc.",NYQ,8525854208,USD,USD
+VOYA,"Voya Financial, Inc.","Voya Financial, Inc.",NYQ,8522903552,USD,USD
+OSK,Oshkosh Corporation,Oshkosh Corporation (Holding Co,NYQ,8469622784,USD,USD
+MGM,MGM Resorts International,MGM Resorts International,NYQ,8425250816,USD,USD
+KT,KT Corporation,KT Corporation,NYQ,8417839104,USD,KRW
+EAT,"Brinker International, Inc.","Brinker International, Inc.",NYQ,8380408832,USD,USD
+AXTA,Axalta Coating Systems Ltd.,Axalta Coating Systems Ltd.,NYQ,8349899264,USD,USD
+CIG-C,Companhia Energética de Minas Gerais - CEMIG,Comp En De Mn Cemig,NYQ,8324584960,USD,BRL
+IDA,"IDACORP, Inc.","IDACORP, Inc.",NYQ,8282509824,USD,USD
+EGO,Eldorado Gold Corporation,Eldorado Gold Corporation,NYQ,8257362944,USD,USD
+THG,"The Hanover Insurance Group, Inc.",Hanover Insurance Group Inc,NYQ,8235520000,USD,USD
+RAL,Ralliant Corporation,Ralliant Corporation,NYQ,8217336832,USD,USD
+TAP-A,Molson Coors Beverage Company,Molson Coors Beverage Company,NYQ,8155558400,USD,USD
+EPAM,"EPAM Systems, Inc.","EPAM Systems, Inc.",NYQ,8150978048,USD,USD
+MSGK,MSG Knickerbockers Corp.,MSG Knickerbockers Corp.,NYQ,8051892736,USD,USD
+VMI,"Valmont Industries, Inc.","Valmont Industries, Inc.",NYQ,8037235712,USD,USD
+ASR,"Grupo Aeroportuario del Sureste, S. A. B. de C. V.",Grupo Aeroportuario del Sureste,NYQ,8034927616,USD,MXN
+PB,"Prosperity Bancshares, Inc.","Prosperity Bancshares, Inc.",NYQ,8009750528,USD,USD
+JXN,Jackson Financial Inc.,Jackson Financial Inc.,NYQ,8009675264,USD,USD
+TBBB,BBB Foods Inc.,BBB Foods Inc.,NYQ,7983667200,USD,MXN
+SSD,"Simpson Manufacturing Co., Inc.","Simpson Manufacturing Company, ",NYQ,7913692672,USD,USD
+SSL,Sasol Limited,Sasol Ltd.,NYQ,7878353408,USD,ZAR
+NNN,"NNN REIT, Inc.","NNN REIT, Inc.",NYQ,7845275136,USD,USD
+ELPC,,Companhia Paranaense de Energia,NYQ,7839772160,USD,BRL
+BMNR,"Bitmine Immersion Technologies, Inc.","BitMine Immersion Technologies,",NYQ,7830637568,USD,USD
+WLK,Westlake Corporation,Westlake Corporation,NYQ,7803661312,USD,USD
+OSCR,"Oscar Health, Inc.","Oscar Health, Inc.",NYQ,7760936448,USD,USD
+ESI,Element Solutions Inc,Element Solutions Inc.,NYQ,7692940800,USD,USD
+TFII,TFI International Inc.,TFI International Inc.,NYQ,7685201408,USD,USD
+ZWS,Zurn Elkay Water Solutions Corporation,Zurn Elkay Water Solutions Corp,NYQ,7681776128,USD,USD
+PACS,"PACS Group, Inc.","PACS Group, Inc.",NYQ,7648886784,USD,USD
+REXR,"Rexford Industrial Realty, Inc.","Rexford Industrial Realty, Inc.",NYQ,7843758592,USD,USD
+AWI,"Armstrong World Industries, Inc.",Armstrong World Industries Inc,NYQ,7636778496,USD,USD
+XPEV,XPeng Inc.,XPeng Inc.,NYQ,7635074048,USD,CNY
+G,Genpact Limited,Genpact Limited,NYQ,7585416704,USD,USD
+TKR,The Timken Company,Timken Company (The),NYQ,7557986304,USD,USD
+DAR,Darling Ingredients Inc.,Darling Ingredients Inc.,NYQ,7529844224,USD,USD
+SOBO,South Bow Corporation,South Bow Corporation,NYQ,7484741632,USD,USD
+APTV,Aptiv PLC,Aptiv PLC,NYQ,7449426944,USD,USD
+VFC,V.F. Corporation,V.F. Corporation,NYQ,7435842048,USD,USD
+LNC,Lincoln National Corporation,Lincoln National Corporation,NYQ,7411265536,USD,USD
+AXS,AXIS Capital Holdings Limited,Axis Capital Holdings Limited,NYQ,7366768640,USD,USD
+SPXC,"SPX Technologies, Inc.","SPX Technologies, Inc.",NYQ,7333933568,USD,USD
+MSA,MSA Safety Incorporated,MSA Safety Incorporated,NYQ,7321796096,USD,USD
+ANF,Abercrombie & Fitch Co.,Abercrombie & Fitch Company,NYQ,7281377792,USD,USD
+PBF,PBF Energy Inc.,PBF Energy Inc.,NYQ,7280721408,USD,USD
+FR,"First Industrial Realty Trust, Inc.","First Industrial Realty Trust, ",NYQ,7522606592,USD,USD
+BLCO,Bausch + Lomb Corporation,Bausch + Lomb Corporation,NYQ,7264346624,USD,USD
+ADT,ADT Inc.,ADT Inc.,NYQ,7263350272,USD,USD
+ELF,"e.l.f. Beauty, Inc.","e.l.f. Beauty, Inc.",NYQ,7255049216,USD,USD
+MBGL,"Mobility Global, Inc.",Mobility Global Inc.,NYQ,7252996608,USD,USD
+CAVA,"CAVA Group, Inc.","CAVA Group, Inc.",NYQ,7252473856,USD,USD
+EDU,New Oriental Education & Technology Group Inc.,New Oriental Education & Techno,NYQ,7252283904,USD,USD
+CNM,"Core & Main, Inc.","Core & Main, Inc.",NYQ,7472161280,USD,USD
+KMX,"CarMax, Inc.",CarMax Inc,NYQ,7206435840,USD,USD
+GAP,"The Gap, Inc.","Gap, Inc. (The)",NYQ,7198319104,USD,USD
+FSS,Federal Signal Corporation,Federal Signal Corporation,NYQ,7191399936,USD,USD
+LW,"Lamb Weston Holdings, Inc.","Lamb Weston Holdings, Inc.",NYQ,7149427200,USD,USD
+UGI,UGI Corporation,UGI Corporation,NYQ,7144731136,USD,USD
+SM,SM Energy Company,SM Energy Company,NYQ,7125785088,USD,USD
+STAG,"STAG Industrial, Inc.","Stag Industrial, Inc.",NYQ,7195678720,USD,USD
+NFG,National Fuel Gas Company,National Fuel Gas Company,NYQ,7020928000,USD,USD
+OR,OR Royalties Inc.,OR Royalties Inc.,NYQ,7020076032,USD,USD
+LOAR,Loar Holdings Inc.,Loar Holdings Inc.,NYQ,7000551936,USD,USD
+ESE,ESCO Technologies Inc.,ESCO Technologies Inc.,NYQ,6995762688,USD,USD
+TRNO,Terreno Realty Corporation,Terreno Realty Corporation,NYQ,6989785088,USD,USD
+HR,Healthcare Realty Trust Incorporated,Healthcare Realty Trust Incorpo,NYQ,7142917120,USD,USD
+ETSY,"Etsy, Inc.","Etsy, Inc.",NYQ,6961987584,USD,USD
+KEX,Kirby Corporation,Kirby Corporation,NYQ,6935760384,USD,USD
+NE,Noble Corporation plc,Noble Corporation plc A,NYQ,6918146560,USD,USD
+WAL,Western Alliance Bancorporation,Western Alliance Bancorporation,NYQ,6910092800,USD,USD
+MP,MP Materials Corp.,MP Materials Corp.,NYQ,6904318464,USD,USD
+AGCO,AGCO Corporation,AGCO Corporation,NYQ,6862676480,USD,USD
+IBP,"Installed Building Products, Inc.","Installed Building Products, In",NYQ,6857517056,USD,USD
+TEX,Terex Corporation,Terex Corporation,NYQ,6851904000,USD,USD
+EMN,Eastman Chemical Company,Eastman Chemical Company,NYQ,6850450944,USD,USD
+MAC,The Macerich Company,Macerich Company (The),NYQ,7093180416,USD,USD
+CHE,Chemed Corporation,Chemed Corp,NYQ,6806050304,USD,USD
+VNO,Vornado Realty Trust,Vornado Realty Trust,NYQ,7398978560,USD,USD
+TFPM,Triple Flag Precious Metals Corp.,Triple Flag Precious Metals Cor,NYQ,6734141952,USD,USD
+PDI,PIMCO Dynamic Income Fund,PIMCO Dynamic Income Fund,NYQ,6710759936,USD,
+MOS,The Mosaic Company,Mosaic Company (The),NYQ,6698229760,USD,USD
+BOX,"Box, Inc.","Box, Inc.",NYQ,6696444416,USD,USD
+GATX,GATX Corporation,GATX Corporation,NYQ,6689479680,USD,USD
+TFX,Teleflex Incorporated,Teleflex Incorporated,NYQ,6659125248,USD,USD
+MSM,"MSC Industrial Direct Co., Inc.","MSC Industrial Direct Company, ",NYQ,6649925632,USD,USD
+ARE,"Alexandria Real Estate Equities, Inc.",Alexandria Real Estate Equities,NYQ,6642486784,USD,USD
+NOV,NOV Inc.,NOV Inc.,NYQ,6624002048,USD,USD
+CAG,"Conagra Brands, Inc.","ConAgra Brands, Inc.",NYQ,6602601472,USD,USD
+CMC,Commercial Metals Company,Commercial Metals Company,NYQ,6588775936,USD,USD
+GXO,"GXO Logistics, Inc.","GXO Logistics, Inc.",NYQ,6588470784,USD,USD
+KVYO,"Klaviyo, Inc.","Klaviyo, Inc. Series A",NYQ,6568849920,USD,USD
+FLR,Fluor Corporation,Fluor Corporation,NYQ,6548933632,USD,USD
+TXNM,"TXNM Energy, Inc.","TXNM Energy, Inc.",NYQ,6548077568,USD,USD
+CLF,Cleveland-Cliffs Inc.,Cleveland-Cliffs Inc.,NYQ,6527491584,USD,USD
+SBSW,Sibanye Stillwater Limited,D/B/A Sibanye-Stillwater Limite,NYQ,6517566464,USD,ZAR
+NEU,NewMarket Corporation,NewMarket Corp,NYQ,6471129600,USD,USD
+SWX,"Southwest Gas Holdings, Inc.","Southwest Gas Holdings, Inc.",NYQ,6425812480,USD,USD
+AG,First Majestic Silver Corp.,First Majestic Silver Corp.,NYQ,6414606848,USD,USD
+JBTM,JBT Marel Corporation,JBT Marel Corporation,NYQ,6356131328,USD,USD
+BEPC,Brookfield Renewable Corporation,Brookfield Renewable Corporatio,NYQ,6347131392,USD,USD
+PSN,Parsons Corporation,Parsons Corporation,NYQ,6339720704,USD,USD
