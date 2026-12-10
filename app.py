@@ -1,5 +1,4 @@
 """NYSE Value Lab Streamlit app."""
-from html import escape
 from pathlib import Path
 
 import pandas as pd
@@ -15,24 +14,7 @@ DATA = Path(__file__).parent / "data"
 COLORS = ["#E58EAB", "#AAB9F5", "#F9C684", "#8DD7C0"]
 st.markdown("""
 <style>
-.block-container {padding-top: 3.2rem; max-width: 1320px}
-.overview, .lead-metrics {display: grid; gap: .75rem}
-.overview {grid-template-columns: repeat(3, minmax(0, 1fr)); margin: .55rem 0}
-.lead-metrics {grid-template-columns: repeat(4, minmax(0, 1fr))}
-.overview > div, .lead-card {
-    background: #291D27; color: #FFF5FA; border: 1px solid #553847;
-    border-radius: 12px; padding: .7rem 1rem;
-}
-.overview .active {background: #412331; border-color: #9D5C76}
-.overview span, .lead-card span {display: block; color: #E8C6D3; font-size: .8rem}
-.overview strong {font-size: 1.65rem; font-variant-numeric: tabular-nums}
-.overview .active strong {color: #FFABC5}
-.lead-card h2 {margin: .05rem 0 .5rem; padding: 0; font-size: 1.2rem; color: #FFF5FA}
-.lead-metrics strong {font-size: 1.03rem; font-variant-numeric: tabular-nums}
-@media (max-width: 640px) {
-    .overview > div {padding: .55rem}
-    .lead-metrics {grid-template-columns: repeat(2, minmax(0, 1fr))}
-}
+.block-container {padding-top: 2.5rem; max-width: 1460px}
 [data-testid="stMetric"] {
     background: #412331;
     border: 1px solid #754156;
@@ -52,7 +34,7 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 st.title("NYSE Value Lab")
-st.caption("Screen NYSE stocks by financial strength, valuation and peer-relative quality.")
+st.caption("A quantitative equity screen for financial strength, valuation and peer-relative quality.")
 
 @st.cache_data
 def load(path, modified):
@@ -95,21 +77,20 @@ universe_count = len(coverage) if coverage is not None else len(latest)
 with st.sidebar:
     st.header("Screening controls")
     level = st.radio("Peer benchmark", ["industry", "sector"], index=1, format_func=str.title)
+    min_peers = st.slider("Minimum observations per peer metric", 3, 20, 5)
     sectors = st.multiselect("Sectors", names("sector"))
     sector_rows = latest[latest.sector.isin(sectors)] if sectors else latest
     industries = st.multiselect("Industries", sorted(sector_rows.industry.dropna().unique()))
     f_bounds = st.slider("Piotroski F-score", 0, 9, (6, 9))
-    with st.expander("Advanced filters"):
-        min_peers = st.slider("Minimum observations per peer metric", 3, 20, 5)
-        cap_limit = max(2, int(latest.market_cap.max() / 1e9) + 1) if latest.market_cap.notna().any() else 2
-        cap_bounds = st.slider("Market cap (USD billions)", 0, cap_limit, (2, cap_limit))
-        exclude_special = st.checkbox("Exclude Financial Services and Real Estate", value=True)
-        min_rank = st.slider("Minimum weighted score", 0, 100, 55)
-        st.markdown("**Factor weights**")
+    cap_limit = max(2, int(latest.market_cap.max() / 1e9) + 1) if latest.market_cap.notna().any() else 2
+    cap_bounds = st.slider("Market cap (USD billions)", 0, cap_limit, (2, cap_limit))
+    exclude_special = st.checkbox("Exclude Financial Services and Real Estate", value=True)
+    with st.expander("Factor weights", expanded=True):
         weights = {key: st.slider(key, 0, 100, value)
             for key, value in {"Financial strength": 45, "Value": 35,
                                "Operating quality": 15, "Cash discipline": 5}.items()}
-        st.markdown("**Signal and ratio thresholds**")
+    min_rank = st.slider("Minimum weighted score", 0, 100, 55)
+    with st.expander("Advanced ratio filters"):
         must_pass = st.multiselect("Required F-score signals", list(SIGNALS),
                                    format_func=SIGNALS.get)
         enabled = st.multiselect("Enable ratio filters", metric_options(), format_func=label)
@@ -147,13 +128,11 @@ for key, bounds in ranges.items():
 for key in must_pass:
     mask &= benchmarked[key].eq(1)
 candidates = benchmarked[mask].sort_values(["weighted_score", "ticker"], ascending=[False, True])
-st.markdown(f"""
-<div class="overview" role="group" aria-label="Screening overview">
-    <div class="active"><span>Passing filters</span><strong>{len(candidates):,}</strong></div>
-    <div><span>Complete F-scores</span><strong>{latest.f_score.count():,}</strong></div>
-    <div><span>NYSE listings screened</span><strong>{universe_count:,}</strong></div>
-</div>
-""", unsafe_allow_html=True)
+a, b, c, d = st.columns(4)
+a.metric("NYSE universe", universe_count)
+b.metric("Statements collected", len(latest))
+c.metric("Complete F-scores", int(latest.f_score.count()))
+d.metric("Potential BUY candidates", len(candidates))
 dates = sorted(latest.snapshot_date.str.slice(0, 10).dropna().unique())
 snapshot_range = dates[0] if len(dates) == 1 else f"{dates[0]} to {dates[-1]}"
 st.caption(f"Yahoo Finance · Collected {snapshot_range} · Annual fundamentals · {level.title()} benchmarks")
@@ -170,42 +149,25 @@ with screen:
         st.info("No companies meet the active screen. Try a lower minimum score or a broader peer benchmark.")
     else:
         lead = candidates.iloc[0]
-        title = escape(f"{lead.ticker} · {lead['name']}")
-        values = [
-            ("Weighted score", f"{lead.weighted_score:.1f}/100"),
-            ("Piotroski F-score", f"{lead.f_score:.0f}/9"),
-            ("EBIT / EV", format_metric("ebit_ev", lead.ebit_ev)),
-            ("FCF yield", format_metric("fcf_yield", lead.fcf_yield)),
-        ]
-        cells = "".join(f"<div><span>{title_text}</span><strong>{value}</strong></div>"
-                        for title_text, value in values)
-        st.markdown(f"""
-<div class="lead-card">
-    <span>Highest-ranked match</span>
-    <h2>{title}</h2>
-    <div class="lead-metrics">{cells}</div>
-</div>
-""", unsafe_allow_html=True)
-        with st.expander("Peer breakdown"):
-            if pd.notna(lead[level]):
-                st.caption(f"{level.title()} benchmark · {lead[level]}")
-            details = [
-                {"Metric": label(key), "Value": format_metric(key, lead[key]),
-                 "Peer percentile": f"{lead[f'{key}_pct']:.0f}/100"
-                 if pd.notna(lead[f"{key}_pct"]) else "Unavailable"}
-                for key in ("ebit_ev", "fcf_yield", "gpa", "sta")
-            ]
-            st.dataframe(pd.DataFrame(details), hide_index=True, width="stretch")
-            watch = [description for key, description in SIGNALS.items() if lead[key] == 0]
-            if watch:
-                st.markdown("**Signals to review**")
-                st.write("\n".join(f"- {description}" for description in watch))
+        st.subheader(f"Top match · {lead.ticker} — {lead['name']}")
+        st.write(f"**{lead.f_score:.0f}/9 F-score** and **{lead.weighted_score:.1f}/100 weighted score**. "
+                 f"EBIT / EV is {format_metric('ebit_ev', lead.ebit_ev)} and free cash flow yield is "
+                 f"{format_metric('fcf_yield', lead.fcf_yield)}.")
+        peer_details = []
+        for key in ("ebit_ev", "fcf_yield", "gpa", "sta"):
+            percentile = lead[f"{key}_pct"]
+            if pd.notna(percentile):
+                peer_details.append(f"{label(key)} at the {percentile:.0f}th percentile")
+        if peer_details:
+            st.caption(f"Within {lead[level]} · " + " · ".join(peer_details))
+        watch = [description for key, description in SIGNALS.items() if lead[key] == 0]
+        if watch:
+            st.write("**Signals to review.** " + ". ".join(watch) + ".")
     if not candidates.empty:
-        chart_view = st.radio("Candidate chart", ["Ranked bars", "Ratio scatter"], horizontal=True,
-                              label_visibility="collapsed")
+        chart_view = st.radio("Candidate chart", ["Ranked bars", "Ratio scatter"], horizontal=True)
         if chart_view == "Ranked bars":
             st.subheader("Top-ranked candidates")
-            st.caption("Up to 10 matches ranked by weighted score. F denotes the Piotroski F-score.")
+            st.caption("Bars show the weighted score out of 100. The label beside each bar gives the Piotroski F-score out of 9.")
             top = candidates.head(10)
             figures = [
                 [row["name"], row.sector, format_metric("ebit_ev", row.ebit_ev),
@@ -214,7 +176,7 @@ with screen:
             ]
             fig = go.Figure(go.Bar(
                 x=top.weighted_score, y=top.ticker, orientation="h",
-                marker_color=["#E58EAB"] + ["#94617C"] * (len(top) - 1),
+                marker_color="#BD5E80",
                 text=[f"{row.weighted_score:.1f}  ·  F {row.f_score:.0f}/9"
                       for row in top.itertuples()],
                 textposition="outside", cliponaxis=False,
@@ -430,7 +392,6 @@ with test:
                "Current valuation ratios and the live screener's composite weights are excluded.")
 
 with methods:
-    st.metric("Statements collected", f"{len(latest):,} / {universe_count:,}")
     st.markdown("""
 **Universe.** Up to 500 NYSE-listed companies at collection. The target is 350 large caps (USD 10B or more) and 150 mid-caps (USD 2B to under USD 10B). Each group is ordered by market cap.
 NYSE-listed international firms may appear. The screen excludes the pitch company ASTL.
